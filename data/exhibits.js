@@ -32,7 +32,7 @@ window.MUSEUM_DATA = {
   site: {
     title: "Museum of Us",
     subtitle: "A collection of our art, our things, and what we have learned.",
-    creators: ["Diya Shah", "Chinasa", "Nike", "Angel Rivera", "Brooke Schiano-Gonzalez"],
+    creators: ["Diya Shah", "Chinasa Iheagwara", "Nike Oladapo-Ekundayo", "Angel Rivera", "Brooke Schiano-Gonzalez"],
     credits: ["Professor Shana L. Redmond", "Teaching Assistant Ateeyah Abdul-Wasi"],
   },
 
