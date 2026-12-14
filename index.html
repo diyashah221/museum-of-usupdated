@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Museum of Us</title>
+  <meta name="description" content="Museum of Us: a collection of our art, our things, and what we have learned.">
+  <meta name="theme-color" content="#e8dac4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23cfdfe9'/%3E%3Cpath d='M14 50V24l18-10 18 10v26' fill='none' stroke='%232e2a25' stroke-width='4'/%3E%3Cpath d='M22 50V30M32 50V30M42 50V30' stroke='%232e2a25' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- All museum text and file names: data/exhibits.js -->
+  <script src="data/exhibits.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="museum-page" data-state="loading">
+
+  <canvas id="scene" aria-label="3D view of the museum"></canvas>
+
+  <!-- Shown while walking around -->
+  <div id="hud" aria-hidden="true">
+    <div id="location">Lobby</div>
+    <div id="crosshair"></div>
+    <div id="prompt" hidden></div>
+    <div id="hint">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to walk</span>
+      <span>Mouse to look</span>
+      <span><kbd>Space</kbd> or click to view</span>
+      <span><kbd>Esc</kbd> to pause</span>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- On-screen arrows for phones and tablets -->
+  <div id="touch-controls" hidden>
+    <button type="button" class="pad pad-up" data-key="ArrowUp" aria-label="Walk forward">▲</button>
+    <button type="button" class="pad pad-left" data-key="ArrowLeft" aria-label="Step left">◀</button>
+    <button type="button" class="pad pad-down" data-key="ArrowDown" aria-label="Walk backward">▼</button>
+    <button type="button" class="pad pad-right" data-key="ArrowRight" aria-label="Step right">▶</button>
+  </div>
+
+  <!-- Cover (also shown when paused) -->
+  <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+    <div class="ov-card">
+      <h1 id="ov-title">Museum of Us</h1>
+      <p id="ov-subtitle" class="ov-subtitle">A collection of our art, our things, and what we have learned.</p>
+      <p id="ov-creators" class="ov-creators">Created by Diya Shah, Chinasa, Nike, Angel Rivera, and Brooke Schiano-Gonzalez</p>
+      <p id="ov-credits" class="ov-credits"><span>Professor Shana L. Redmond</span><span>Teaching Assistant Ateeyah Abdul-Wasi</span></p>
+      <button id="btn-enter" type="button" class="btn btn-primary">Enter the Museum</button>
+      <p id="ov-warning" class="ov-warning" hidden></p>
+    </div>
+  </div>
+
+  <!-- After closing a panel with Esc, one click resumes -->
+  <div id="resume" hidden>
+    <button type="button" class="btn btn-primary">Click to keep exploring</button>
+  </div>
+
+  <!-- Exhibit panel -->
+  <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-heading" hidden>
+    <div class="panel-card" tabindex="-1">
+      <button type="button" class="panel-close" aria-label="Close (Esc)"><span aria-hidden="true">✕</span> Close</button>
+      <div class="panel-body"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">This museum needs JavaScript. Please turn JavaScript on.</div>
+  </noscript>
+</body>
+</html>
